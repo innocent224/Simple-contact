@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Book</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        table { border-collapse: collapse; width: 50%; }
+        th, td { border: 1px solid #ddd; padding: 8px; }
+        th { background-color: #f2f2f2; }
+        input[type=text] { padding: 6px; margin-right: 10px; }
+        input[type=submit] { padding: 6px 12px; }
+    </style>
+</head>
+<body>
+    <h1>Contact Book</h1>
+    <form action="/add" method="post" style="margin-bottom:20px;">
+        <span>➕ Add a contact</span><br>
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="text" name="phone" placeholder="Phone Number" required>
+        <input type="submit" value="Add Contact">
+    </form>
+    <h2>Contacts</h2>
+    <table>
+        <tr><th>Name</th><th>Phone</th><th>Edit</th><th>Delete</th></tr>
+        {% for contact in contacts %}
+        <tr>
+            <td>{{ contact.name }}</td>
+            <td>{{ contact.phone }}</td>
+            <td>
+                <form action="/edit/{{ loop.index0 }}" method="post" style="display:inline;">
+                    <input type="text" name="name" value="{{ contact.name }}" required style="width:80px;">
+                    <input type="text" name="phone" value="{{ contact.phone }}" required style="width:100px;">
+                    <button type="submit" title="Edit">✏️</button>
+                </form>
+            </td>
+            <td>
+                <form action="/delete/{{ loop.index0 }}" method="post" style="display:inline;">
+                    <button type="submit" title="Delete">❌</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
